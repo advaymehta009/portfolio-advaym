@@ -1,0 +1,31 @@
+[project]
+name = "portfolio-backend"
+version = "0.1.0"
+description = "Django backend for portfolio-advaym"
+requires-python = ">=3.13"
+dependencies = [
+    "django>=6.0,<6.1",
+    "django-cors-headers>=4.9.0",
+    "djangorestframework>=3.17.1",
+    "pillow>=12.2.0",
+    "python-decouple>=3.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "DJ"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/migrations/*.py" = ["E", "F", "I"]
+"**/settings.py" = ["E", "F"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-django>=4.12.0",
+    "ruff>=0.15.14",
+]
